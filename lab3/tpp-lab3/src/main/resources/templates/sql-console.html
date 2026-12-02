@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>ЛР №3 - JDBC</title>
+</head>
+<body>
+    <h1>Навчальна SQL-консоль</h1>
+    <p>Варіант №11 - МОК</p>
+
+    <form method="post" th:action="@{/}">
+        <label for="sql">SQL-запит:</label>
+        <br>
+
+        <textarea
+            id="sql"
+            name="sql"
+            rows="6"
+            cols="90"
+            th:text="${sql}"
+            required></textarea>
+
+        <br>
+        <button type="submit">Виконати</button>
+    </form>
+
+    <hr>
+
+<h2>Пошук спортсмена за ім’ям</h2>
+
+<form method="post" th:action="@{/search}">
+    <label for="name">Ім’я та прізвище:</label>
+
+    <input
+        id="name"
+        name="name"
+        type="text"
+        size="45"
+        th:value="${searchName}"
+        required>
+
+    <button type="submit">Знайти</button>
+</form>
+
+    <p th:if="${message != null}" th:text="${message}"></p>
+
+    <p th:if="${error != null}" role="alert">
+        Помилка: <span th:text="${error}"></span>
+    </p>
+
+    <table
+        border="1"
+        th:if="${columns != null and not #lists.isEmpty(columns)}">
+        <thead>
+            <tr>
+                <th
+                    th:each="column : ${columns}"
+                    th:text="${column}"></th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="row : ${rows}">
+                <td
+                    th:each="cell : ${row}"
+                    th:text="${cell}"></td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>
