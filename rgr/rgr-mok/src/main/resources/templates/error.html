@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>МОК - помилка</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<main>
+    <section>
+        <h1 th:text="|Помилка ${status}|">Помилка</h1>
+
+        <div th:switch="${status}">
+            <p th:case="401">Для продовження увійдіть у систему.</p>
+            <p th:case="403">У вас недостатньо прав для цієї операції.</p>
+            <p th:case="404">Сторінку не знайдено. Перевірте адресу.</p>
+            <p th:case="*">Не вдалося виконати запит. Спробуйте пізніше.</p>
+        </div>
+
+        <a th:href="@{/}">На головну</a>
+    </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>МОК - головна</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<main class="home">
+    <section class="welcome">
+        <span class="welcome-label">ІНФОРМАЦІЙНА СИСТЕМА</span>
+
+        <h1>МОК</h1>
+
+        <p class="welcome-description">
+            Олімпіади, види спорту та спортсмени
+            в одному застосунку.
+        </p>
+
+        <a class="button-link" th:href="@{/login}">
+            Увійти в систему
+        </a>
+
+        <p class="welcome-note">
+            Для роботи з даними потрібна авторизація.
+        </p>
+    </section>
+
+    <div class="home-grid">
+        <section>
+            <h2>Олімпіади</h2>
+            <p>Перегляд назв, років і міст проведення.</p>
+        </section>
+
+        <section>
+            <h2>Види спорту</h2>
+            <p>Перегляд видів спорту та їх зв’язків з олімпіадами.</p>
+        </section>
+
+        <section>
+            <h2>Спортсмени</h2>
+            <p>Перегляд спортсменів, країн і видів спорту.</p>
+        </section>
+    </div>
+
+    <p class="home-footer">
+        Користувачі переглядають дані.
+        Адміністратори також додають, редагують і видаляють записи.
+    </p>
+</main>
+</body>
+</html>
